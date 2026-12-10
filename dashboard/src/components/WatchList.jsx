@@ -36,7 +36,13 @@ function WatchList() {
 
 export default WatchList;
 
-const WatchListItem = ({ stock }) => {
+
+
+
+
+
+
+function WatchListItem({ stock }) {
   const [showWatchListActions, setShowWatchListActions] = useState(false);
 
   const handleMouseEnter = (e) => {
@@ -65,7 +71,13 @@ const WatchListItem = ({ stock }) => {
   );
 };
 
-const WatchListActions = ({ uid }) => {
+
+
+
+
+
+function WatchListActions({ uid }) {
+  
   const generalContext = useContext(GeneralContext);
 
   const handleBuyClick = () => {
