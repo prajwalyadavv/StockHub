@@ -66,7 +66,9 @@ function WatchListItem({ stock }) {
           <span className="price">{stock.price}</span>
         </div>
       </div>
-      {showWatchListActions && <WatchListActions uid={stock.name} />}
+      {showWatchListActions && (
+        <WatchListActions uid={stock.name} price={stock.price} />
+      )}
     </li>
   );
 };
@@ -76,12 +78,17 @@ function WatchListItem({ stock }) {
 
 
 
-function WatchListActions({ uid }) {
+function WatchListActions({ uid, price }) {
   
   const generalContext = useContext(GeneralContext);
 
+  // Open the shared order modal pre-filled with the stock's current price
   const handleBuyClick = () => {
-    generalContext.openBuyWindow(uid);
+    generalContext.openBuyWindow(uid, price);
+  };
+
+  const handleSellClick = () => {
+    generalContext.openSellWindow(uid, price);
   };
 
 
@@ -93,9 +100,8 @@ function WatchListActions({ uid }) {
           placement="top"
           arrow
           TransitionComponent={Grow}
-          onClick={handleBuyClick}
         >
-          <button className="buy">Buy</button>
+          <button className="buy" onClick={handleBuyClick}>Buy</button>
         </Tooltip>
         <Tooltip
           title="Sell (S)"
@@ -103,7 +109,7 @@ function WatchListActions({ uid }) {
           arrow
           TransitionComponent={Grow}
         >
-          <button className="sell">Sell</button>
+          <button className="sell" onClick={handleSellClick}>Sell</button>
         </Tooltip>
         <Tooltip
           title="Analytics (A)"

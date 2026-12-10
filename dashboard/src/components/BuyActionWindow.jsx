@@ -7,15 +7,17 @@ import GeneralContext from "./GeneralContext";
 
 import "./BuyActionWindow.css";
 
-function BuyActionWindow({ uid }) {
+// Reusable order modal for both BUY and SELL actions
+function BuyActionWindow({ uid, mode = "BUY", defaultPrice = 0 }) {
   const [stockQuantity, setStockQuantity] = useState(1);
-  const [stockPrice, setStockPrice] = useState(0.0);
+  const [stockPrice, setStockPrice] = useState(defaultPrice);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { closeBuyWindow, triggerOrdersRefresh } = useContext(GeneralContext);
+  const isSell = mode === "SELL";
 
-  const handleBuyClick = async (e) => {
+  const handleOrderSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
 
@@ -34,13 +36,15 @@ function BuyActionWindow({ uid }) {
         name: uid,
         qty,
         price,
-        mode: "BUY",
+        mode,
       });
 
+      // Notify Orders and Holdings to re-fetch before closing the modal
       triggerOrdersRefresh();
       closeBuyWindow();
-    } catch {
-      setError("Failed to place order. Please try again.");
+    } catch (err) {
+      // Show backend validation error (e.g., insufficient holdings on SELL)
+      setError(err.response?.data?.error || "Failed to place order. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -51,8 +55,18 @@ function BuyActionWindow({ uid }) {
     closeBuyWindow();
   };
 
+  const estimatedValue = (
+    (Number(stockQuantity) || 0) * (Number(stockPrice) || 0)
+  ).toFixed(2);
+
   return (
     <div className="container" id="buy-window" draggable="true">
+      <div className={isSell ? "header sell-header" : "header"}>
+        <h3>
+          {isSell ? "Sell" : "Buy"} {uid} <span>NSE</span>
+        </h3>
+      </div>
+
       <div className="regular-order">
         <div className="inputs">
           <fieldset>
@@ -61,6 +75,7 @@ function BuyActionWindow({ uid }) {
               type="number"
               name="qty"
               id="qty"
+              min="1"
               onChange={(e) => setStockQuantity(e.target.value)}
               value={stockQuantity}
             />
@@ -80,10 +95,16 @@ function BuyActionWindow({ uid }) {
       </div>
 
       <div className="buttons">
-        <span>{error ? error : "Margin required ₹140.65"}</span>
+        <span className={error ? "order-error" : ""}>
+          {error ? error : `Estimated value ₹${estimatedValue}`}
+        </span>
         <div>
-          <Link to="" className="btn btn-blue" onClick={handleBuyClick}>
-            {isSubmitting ? "Placing..." : "Buy"}
+          <Link
+            to=""
+            className={isSell ? "btn btn-orange" : "btn btn-blue"}
+            onClick={handleOrderSubmit}
+          >
+            {isSubmitting ? "Placing..." : isSell ? "Sell" : "Buy"}
           </Link>
           <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
             Cancel

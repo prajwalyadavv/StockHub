@@ -494,6 +494,10 @@ hr {
   color: rgb(72, 194, 55);
 }
 
+.row .col:last-child h5.loss {
+  color: rgb(250, 118, 78);
+}
+
 /* sudo selector */
 .item:hover {
   cursor: pointer;

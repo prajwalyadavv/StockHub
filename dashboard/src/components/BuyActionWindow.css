@@ -180,6 +180,18 @@
   .btn-blue {
     background: #4184f3;
   }
+
+  .btn-orange {
+    background: #ff5722;
+  }
+
+  .container .header.sell-header {
+    background: #ff5722;
+  }
+
+  .order-error {
+    color: #d93025;
+  }
   
   /* sudo selectors */
   .tab button::after {
@@ -212,6 +224,10 @@
   
   .btn-blue:hover {
     background: #74a7fa;
+  }
+
+  .btn-orange:hover {
+    background: #ff784e;
   }
   
   .btn-grey:hover {
