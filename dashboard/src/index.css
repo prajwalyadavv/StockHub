@@ -419,6 +419,28 @@ hr {
   font-size: 0.6rem;
 }
 
+.order-table.orders-list tr td:last-child {
+  font-size: 0.9rem;
+}
+
+.order-mode {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.order-mode.buy-mode {
+  background: rgba(65, 132, 243, 0.14);
+  color: #4184f3;
+}
+
+.order-mode.sell-mode {
+  background: rgba(255, 87, 34, 0.14);
+  color: #ff5722;
+}
+
 .order-table td {
   padding: 10px 10px;
   text-align: right;
