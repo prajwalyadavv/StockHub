@@ -210,16 +210,37 @@ app.get("/allPositions", async (req, res) => {
     res.json(allPositions)
 })
 
-app.post("/newOrder", async (req, res) => {
-    let newOrder = new OrdersModel({
-        name: req.body.name,
-        qty: req.body.qty,
-        price: req.body.price,
-        mode: req.body.mode,
-    })
+app.get("/allOrders", async (req, res) => {
+    try {
+        let allOrders = await OrdersModel.find({}).sort({ _id: -1 });
+        res.json(allOrders);
+    } catch (error) {
+        res.status(500).json({ error: "Failed to fetch orders" });
+    }
+})
 
-    newOrder.save();
-    res.send("Order saved!")
+app.post("/newOrder", async (req, res) => {
+    try {
+        const { name, qty, price, mode } = req.body;
+        const parsedQty = Number(qty);
+        const parsedPrice = Number(price);
+
+        if (!name || !Number.isFinite(parsedQty) || parsedQty <= 0 || !Number.isFinite(parsedPrice) || parsedPrice < 0) {
+            return res.status(400).json({ error: "Invalid order data" });
+        }
+
+        let newOrder = new OrdersModel({
+            name,
+            qty: parsedQty,
+            price: parsedPrice,
+            mode: mode || "BUY",
+        });
+
+        const savedOrder = await newOrder.save();
+        res.status(201).json(savedOrder);
+    } catch (error) {
+        res.status(500).json({ error: "Failed to save order" });
+    }
 })
 
 
