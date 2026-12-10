@@ -222,18 +222,65 @@ app.get("/allOrders", async (req, res) => {
 app.post("/newOrder", async (req, res) => {
     try {
         const { name, qty, price, mode } = req.body;
+        const orderMode = (mode || "BUY").toUpperCase();
         const parsedQty = Number(qty);
         const parsedPrice = Number(price);
 
+        if (!["BUY", "SELL"].includes(orderMode)) {
+            return res.status(400).json({ error: "Invalid order mode" });
+        }
+
         if (!name || !Number.isFinite(parsedQty) || parsedQty <= 0 || !Number.isFinite(parsedPrice) || parsedPrice < 0) {
             return res.status(400).json({ error: "Invalid order data" });
+        }
+
+        const existingHolding = await HoldingsModel.findOne({ name });
+
+        if (orderMode === "SELL") {
+            if (!existingHolding || existingHolding.qty < parsedQty) {
+                const available = existingHolding ? existingHolding.qty : 0;
+                return res.status(400).json({
+                    error: `Insufficient holdings for ${name}. Available: ${available}`,
+                });
+            }
+
+            if (existingHolding.qty === parsedQty) {
+                await HoldingsModel.deleteOne({ _id: existingHolding._id });
+            } else {
+                existingHolding.qty -= parsedQty;
+                await existingHolding.save();
+            }
+        } else {
+            if (existingHolding) {
+                const totalQty = existingHolding.qty + parsedQty;
+                const newAvg =
+                    (existingHolding.qty * existingHolding.avg + parsedQty * parsedPrice) /
+                    totalQty;
+                const ltp = existingHolding.price || parsedPrice;
+                const netPct = newAvg > 0 ? ((ltp - newAvg) / newAvg) * 100 : 0;
+
+                existingHolding.qty = totalQty;
+                existingHolding.avg = Number(newAvg.toFixed(2));
+                existingHolding.net = `${netPct >= 0 ? "+" : ""}${netPct.toFixed(2)}%`;
+                await existingHolding.save();
+            } else {
+                const newHolding = new HoldingsModel({
+                    name,
+                    qty: parsedQty,
+                    avg: parsedPrice,
+                    price: parsedPrice,
+                    net: "+0.00%",
+                    day: "+0.00%",
+                });
+                await newHolding.save();
+            }
         }
 
         let newOrder = new OrdersModel({
             name,
             qty: parsedQty,
             price: parsedPrice,
-            mode: mode || "BUY",
+            mode: orderMode,
         });
 
         const savedOrder = await newOrder.save();
