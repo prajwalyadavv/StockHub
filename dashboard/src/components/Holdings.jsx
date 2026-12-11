@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import axios from "axios";
 
 import GeneralContext from "./GeneralContext";
+import { VerticalGraph } from "./VerticalGraph";
 
 function Holdings() {
   const [allHoldings, setAllHoldings] = useState([]);
@@ -32,8 +33,25 @@ function Holdings() {
     0
   );
   const totalPnL = currentValue - totalInvestment;
-  const pnlPercent =
-    totalInvestment > 0 ? (totalPnL / totalInvestment) * 100 : 0;
+  const pnlPercent = totalInvestment > 0 ? (totalPnL / totalInvestment) * 100 : 0;
+
+
+
+
+  // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July']
+  const labels = allHoldings.map((subArr) => subArr["name"])
+
+
+  const data = {
+    labels,
+    datasets: [
+      {
+        label: 'Stock Price',
+        data: allHoldings.map((stock) => stock.price),
+        backgroundColor: 'rgba(255, 99, 132, 0.5)'
+      }
+    ]
+  }
 
   return (
     <>
@@ -99,6 +117,8 @@ function Holdings() {
           <p>P&L</p>
         </div>
       </div>
+
+      <VerticalGraph data={data} />
     </>
   );
 }
