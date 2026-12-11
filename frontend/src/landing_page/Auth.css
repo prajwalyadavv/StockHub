@@ -1,0 +1,145 @@
+/* Shared styling for Signup and Login pages */
+.auth-section {
+  background-color: #ffffff;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.auth-card {
+  background-color: #ffffff;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  text-align: left;
+}
+
+.auth-card-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #333333;
+  margin-bottom: 6px;
+}
+
+.auth-card-subtitle {
+  font-size: 0.92rem;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.auth-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #424242;
+  margin-bottom: 6px;
+}
+
+.auth-input-group .input-group-text {
+  background-color: #f8fafc;
+  border-color: #d8dde6;
+  color: #6b7280;
+}
+
+.auth-input-group .form-control {
+  border-color: #d8dde6;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: #222222;
+}
+
+.auth-input-group .form-control:focus {
+  border-color: #387ed1;
+  box-shadow: 0 0 0 0.2rem rgba(56, 126, 209, 0.15);
+}
+
+.auth-toggle-btn {
+  border-color: #d8dde6;
+  background-color: #f8fafc;
+  color: #6b7280;
+}
+
+.auth-toggle-btn:hover {
+  background-color: #eef2f7;
+  color: #387ed1;
+  border-color: #d8dde6;
+}
+
+.btn-auth {
+  background-color: #387ed1;
+  border-color: #387ed1;
+  color: #ffffff;
+  font-weight: 500;
+  padding: 11px 16px;
+  font-size: 1rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-auth:hover,
+.btn-auth:focus {
+  background-color: #2c68b2;
+  border-color: #2c68b2;
+  color: #ffffff;
+}
+
+.btn-auth:disabled {
+  background-color: #7aaae3;
+  border-color: #7aaae3;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.92rem;
+  color: #666666;
+}
+
+.auth-switch a {
+  color: #387ed1;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.auth-terms {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: #888888;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.auth-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: center;
+  margin-top: 20px;
+  color: #555555;
+  font-size: 0.85rem;
+}
+
+.auth-highlights span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.auth-highlights i {
+  color: #387ed1;
+}
+
+@media (max-width: 991px) {
+  .auth-section {
+    padding: 32px 0;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+}
