@@ -7,7 +7,6 @@ dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 const express = require("express");
 const mongoose = require("mongoose");
-const bodyParser = require("body-parser");
 const cors = require("cors");
 
 const cookieParser = require("cookie-parser");
@@ -23,24 +22,9 @@ const uri = process.env.MONGO_URL;
 
 const app = express();
 
-async function startServer() {
-    try {
-        await mongoose.connect(uri);
-
-        console.log("MongoDB Connected Successfully!");
-
-        app.listen(PORT, () => {
-            console.log(`App Started on port ${PORT}`);
-        });
-
-    } catch (error) {
-        console.error("Connection Error:", error.message);
-    }
-}
-startServer();
-
+// Allow cookies and API requests from both frontend (5174) and dashboard (5173)
 app.use(cors({
-    origin: ["http://localhost:3002"],
+    origin: ["http://localhost:5174", "http://localhost:5173"],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
 }));
@@ -48,7 +32,6 @@ app.use(cors({
 app.use(cookieParser());
 app.use(express.json());
 app.use("/", authRoute);
-app.use(bodyParser.json());
 
 
 // app.get("/addHoldings", async (req, res) => {
@@ -323,6 +306,22 @@ app.post("/newOrder", async (req, res) => {
         res.status(500).json({ error: "Failed to save order" });
     }
 })
+
+// Start DB connection and Express server after all middleware and routes are registered
+async function startServer() {
+    try {
+        await mongoose.connect(uri);
+        console.log("MongoDB Connected Successfully!");
+
+        app.listen(PORT, () => {
+            console.log(`App Started on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Connection Error:", error.message);
+    }
+}
+
+startServer();
 
 
 

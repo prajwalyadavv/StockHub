@@ -17,11 +17,13 @@ const userSchema = new mongoose.Schema({
     },
     createdAt: {
         type: Date,
-        default: new Date(),
+        default: Date.now,
     },
 });
 
 userSchema.pre("save", async function () {
+    // Only hash the password when it is new or modified
+    if (!this.isModified("password")) return;
     this.password = await bcrypt.hash(this.password, 12);
 });
 
