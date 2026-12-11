@@ -66,3 +66,11 @@ module.exports.Login = async (req, res) => {
         return res.status(500).json({ success: false, message: "Login failed. Please try again." });
     }
 };
+
+module.exports.Logout = (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: false,
+        sameSite: "lax",
+    });
+    return res.json({ success: true, message: "Logged out successfully" });
+};
