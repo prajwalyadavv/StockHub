@@ -58,9 +58,9 @@ function Signup() {
             if (success) {
                 handleSuccess(message || "Account created successfully!");
                 setInputValue({ email: "", username: "", password: "" });
-                // Redirect across apps (frontend on 5174 -> dashboard on 5173)
+                // Redirect across apps (frontend on 5173 -> dashboard on 5174)
                 setTimeout(() => {
-                    window.location.href = "http://localhost:5173";
+                    window.location.href = "http://localhost:5174";
                 }, 1000);
             } else {
                 handleError(message || "Signup failed. Please try again.");
