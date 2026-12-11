@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 
 import AuthLayout from "../AuthLayout";
 
 function Signup() {
-    const navigate = useNavigate();
     const [inputValue, setInputValue] = useState({
         email: "",
         username: "",
@@ -59,9 +58,9 @@ function Signup() {
             if (success) {
                 handleSuccess(message || "Account created successfully!");
                 setInputValue({ email: "", username: "", password: "" });
-                // Redirect target will be switched to the Dashboard in the next step
+                // Redirect across apps (frontend on 5174 -> dashboard on 5173)
                 setTimeout(() => {
-                    navigate("/");
+                    window.location.href = "http://localhost:5173";
                 }, 1000);
             } else {
                 handleError(message || "Signup failed. Please try again.");
