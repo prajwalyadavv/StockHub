@@ -10,6 +10,9 @@ const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 
+const cookieParser = require("cookie-parser");
+const authRoute = require("./Routes/AuthRoute");
+
 
 const { HoldingsModel } = require("./model/HoldingsModel")
 const { PositionsModel } = require("./model/PositionsModel")
@@ -20,7 +23,31 @@ const uri = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors());
+async function startServer() {
+    try {
+        await mongoose.connect(uri);
+
+        console.log("MongoDB Connected Successfully!");
+
+        app.listen(PORT, () => {
+            console.log(`App Started on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Connection Error:", error.message);
+    }
+}
+startServer();
+
+app.use(cors({
+    origin: ["http://localhost:3002"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+}));
+
+app.use(cookieParser());
+app.use(express.json());
+app.use("/", authRoute);
 app.use(bodyParser.json());
 
 
@@ -210,6 +237,7 @@ app.get("/allPositions", async (req, res) => {
     res.json(allPositions)
 })
 
+// Fetch all saved orders, sorted newest-first using MongoDB's _id timestamp
 app.get("/allOrders", async (req, res) => {
     try {
         let allOrders = await OrdersModel.find({}).sort({ _id: -1 });
@@ -219,6 +247,7 @@ app.get("/allOrders", async (req, res) => {
     }
 })
 
+// Place a BUY or SELL order and keep Holdings synced in MongoDB
 app.post("/newOrder", async (req, res) => {
     try {
         const { name, qty, price, mode } = req.body;
@@ -237,6 +266,7 @@ app.post("/newOrder", async (req, res) => {
         const existingHolding = await HoldingsModel.findOne({ name });
 
         if (orderMode === "SELL") {
+            // Block selling more shares than the user currently owns
             if (!existingHolding || existingHolding.qty < parsedQty) {
                 const available = existingHolding ? existingHolding.qty : 0;
                 return res.status(400).json({
@@ -244,6 +274,7 @@ app.post("/newOrder", async (req, res) => {
                 });
             }
 
+            // Remove holding if all shares are sold; otherwise subtract sold qty
             if (existingHolding.qty === parsedQty) {
                 await HoldingsModel.deleteOne({ _id: existingHolding._id });
             } else {
@@ -252,6 +283,7 @@ app.post("/newOrder", async (req, res) => {
             }
         } else {
             if (existingHolding) {
+                // Merge into existing holding using weighted average cost
                 const totalQty = existingHolding.qty + parsedQty;
                 const newAvg =
                     (existingHolding.qty * existingHolding.avg + parsedQty * parsedPrice) /
@@ -264,6 +296,7 @@ app.post("/newOrder", async (req, res) => {
                 existingHolding.net = `${netPct >= 0 ? "+" : ""}${netPct.toFixed(2)}%`;
                 await existingHolding.save();
             } else {
+                // Create a new holding when buying a stock not yet in portfolio
                 const newHolding = new HoldingsModel({
                     name,
                     qty: parsedQty,
@@ -276,6 +309,7 @@ app.post("/newOrder", async (req, res) => {
             }
         }
 
+        // Record the transaction in order history and await DB write before responding
         let newOrder = new OrdersModel({
             name,
             qty: parsedQty,
@@ -293,19 +327,4 @@ app.post("/newOrder", async (req, res) => {
 
 
 
-async function startServer() {
-    try {
-        await mongoose.connect(uri);
 
-        console.log("MongoDB Connected Successfully!");
-
-        app.listen(PORT, () => {
-            console.log(`App Started on port ${PORT}`);
-        });
-
-    } catch (error) {
-        console.error("Connection Error:", error.message);
-    }
-}
-
-startServer();
