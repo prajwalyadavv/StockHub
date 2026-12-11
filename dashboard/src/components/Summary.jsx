@@ -1,8 +1,14 @@
+import { useContext } from "react";
+
+import GeneralContext from "./GeneralContext";
+
 function Summary() {
+  const { user } = useContext(GeneralContext);
+
   return (
     <>
       <div className="username">
-        <h6>Hi, User!</h6>
+        <h6>Hi, {user?.username || "User"}!</h6>
         <hr className="divider" />
       </div>
 
