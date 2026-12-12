@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 
+import api from "../../api";
+import { DASHBOARD_URL } from "../../config";
 import AuthLayout from "../AuthLayout";
 
 function Login() {
@@ -44,21 +45,17 @@ function Login() {
 
     try {
       setIsSubmitting(true);
-      const { data } = await axios.post(
-        "http://localhost:3002/login",
-        {
-          email: email.trim(),
-          password,
-        },
-        { withCredentials: true }
-      );
+      const { data } = await api.post("/login", {
+        email: email.trim(),
+        password,
+      });
       const { success, message } = data;
       if (success) {
         handleSuccess(message || "Login successful!");
         setInputValue({ email: "", password: "" });
-        // Redirect across apps (frontend on 5173 -> dashboard on 5174)
+        // Redirect to dashboard URL from environment config
         setTimeout(() => {
-          window.location.href = "http://localhost:5174";
+          window.location.href = DASHBOARD_URL;
         }, 1000);
       } else {
         handleError(message || "Invalid email or password.");
