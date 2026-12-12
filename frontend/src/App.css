@@ -1,3 +1,15 @@
+:root {
+  --bs-body-font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;

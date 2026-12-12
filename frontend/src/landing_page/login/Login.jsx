@@ -74,23 +74,22 @@ function Login() {
 
   return (
     <AuthLayout
-      title="Log in to your account"
-      subtitle="Enter your email and password to continue"
+      activeTab="login"
+      title="Welcome back"
+      subtitle="Sign in to continue to your StockHub dashboard"
     >
       <form onSubmit={handleSubmit} noValidate>
         <div className="mb-3">
           <label htmlFor="login-email" className="form-label auth-label">
             Email address
           </label>
-          <div className="input-group auth-input-group">
-            <span className="input-group-text">
-              <i className="fa-regular fa-envelope"></i>
-            </span>
+          <div className="auth-field">
+            <i className="fa-regular fa-envelope auth-field-icon"></i>
             <input
               id="login-email"
               type="email"
               name="email"
-              className="form-control"
+              className="auth-field-input"
               value={email}
               placeholder="name@example.com"
               onChange={handleOnChange}
@@ -103,15 +102,13 @@ function Login() {
           <label htmlFor="login-password" className="form-label auth-label">
             Password
           </label>
-          <div className="input-group auth-input-group">
-            <span className="input-group-text">
-              <i className="fa-solid fa-lock"></i>
-            </span>
+          <div className="auth-field">
+            <i className="fa-solid fa-lock auth-field-icon"></i>
             <input
               id="login-password"
               type={showPassword ? "text" : "password"}
               name="password"
-              className="form-control"
+              className="auth-field-input"
               value={password}
               placeholder="Enter your password"
               onChange={handleOnChange}
@@ -119,7 +116,7 @@ function Login() {
             />
             <button
               type="button"
-              className="btn auth-toggle-btn"
+              className="auth-eye-btn"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
@@ -143,10 +140,6 @@ function Login() {
 
       <p className="auth-switch">
         Don&apos;t have an account? <Link to={"/signup"}>Sign up</Link>
-      </p>
-
-      <p className="auth-terms">
-        Protected with cookie-based authentication and encrypted credentials.
       </p>
       <ToastContainer />
     </AuthLayout>

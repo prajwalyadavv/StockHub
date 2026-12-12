@@ -1,28 +1,44 @@
+import { Link } from "react-router-dom";
 import "./Auth.css";
 
-// Shared centered layout used by both Signup and Login pages
-function AuthLayout({ title, subtitle, children }) {
+// Shared centered layout for Login and Signup pages
+function AuthLayout({ activeTab, title, subtitle, children }) {
   return (
     <section className="auth-section">
       <div className="container">
         <div className="row justify-content-center">
-          <div className="col-12 col-sm-10 col-md-8 col-lg-5">
+          <div className="col-12 col-sm-10 col-md-7 col-lg-5">
             <div className="auth-card">
-              <h2 className="auth-card-title text-center">{title}</h2>
-              <p className="auth-card-subtitle text-center">{subtitle}</p>
+              <div className="auth-tabs" role="tablist" aria-label="Authentication mode">
+                <Link
+                  to="/login"
+                  className={`auth-tab ${activeTab === "login" ? "active" : ""}`}
+                >
+                  Login
+                </Link>
+                <Link
+                  to="/signup"
+                  className={`auth-tab ${activeTab === "signup" ? "active" : ""}`}
+                >
+                  Sign up
+                </Link>
+              </div>
+
+              <h2 className="auth-card-title">{title}</h2>
+              <p className="auth-card-subtitle">{subtitle}</p>
               {children}
             </div>
 
-            {/* Platform highlights displayed below the centered form */}
+            {/* Three simple trust points below the form */}
             <div className="auth-highlights">
               <span>
-                <i className="fa-solid fa-check-circle"></i> ₹0 equity delivery
+                <i className="fa-solid fa-lock"></i> Encrypted passwords
               </span>
               <span>
-                <i className="fa-solid fa-bolt"></i> Flat ₹20 intraday &amp; F&amp;O
+                <i className="fa-solid fa-cookie-bite"></i> Secure cookie session
               </span>
               <span>
-                <i className="fa-solid fa-shield-halved"></i> Secure JWT session
+                <i className="fa-solid fa-shield-halved"></i> JWT protected access
               </span>
             </div>
           </div>

@@ -76,23 +76,22 @@ function Signup() {
 
     return (
         <AuthLayout
-            title="Create an account"
-            subtitle="Enter your details below to sign up"
+            activeTab="signup"
+            title="Create your StockHub account"
+            subtitle="Set up your profile to access the trading dashboard"
         >
             <form onSubmit={handleSubmit} noValidate>
                 <div className="mb-3">
                     <label htmlFor="signup-email" className="form-label auth-label">
                         Email address
                     </label>
-                    <div className="input-group auth-input-group">
-                        <span className="input-group-text">
-                            <i className="fa-regular fa-envelope"></i>
-                        </span>
+                    <div className="auth-field">
+                        <i className="fa-regular fa-envelope auth-field-icon"></i>
                         <input
                             id="signup-email"
                             type="email"
                             name="email"
-                            className="form-control"
+                            className="auth-field-input"
                             value={email}
                             placeholder="name@example.com"
                             onChange={handleOnChange}
@@ -105,15 +104,13 @@ function Signup() {
                     <label htmlFor="signup-username" className="form-label auth-label">
                         Username
                     </label>
-                    <div className="input-group auth-input-group">
-                        <span className="input-group-text">
-                            <i className="fa-regular fa-user"></i>
-                        </span>
+                    <div className="auth-field">
+                        <i className="fa-regular fa-user auth-field-icon"></i>
                         <input
                             id="signup-username"
                             type="text"
                             name="username"
-                            className="form-control"
+                            className="auth-field-input"
                             value={username}
                             placeholder="Choose a username"
                             onChange={handleOnChange}
@@ -126,15 +123,13 @@ function Signup() {
                     <label htmlFor="signup-password" className="form-label auth-label">
                         Password
                     </label>
-                    <div className="input-group auth-input-group">
-                        <span className="input-group-text">
-                            <i className="fa-solid fa-lock"></i>
-                        </span>
+                    <div className="auth-field">
+                        <i className="fa-solid fa-lock auth-field-icon"></i>
                         <input
                             id="signup-password"
                             type={showPassword ? "text" : "password"}
                             name="password"
-                            className="form-control"
+                            className="auth-field-input"
                             value={password}
                             placeholder="Minimum 6 characters"
                             onChange={handleOnChange}
@@ -142,7 +137,7 @@ function Signup() {
                         />
                         <button
                             type="button"
-                            className="btn auth-toggle-btn"
+                            className="auth-eye-btn"
                             onClick={() => setShowPassword((prev) => !prev)}
                             aria-label={showPassword ? "Hide password" : "Show password"}
                         >
@@ -166,10 +161,6 @@ function Signup() {
 
             <p className="auth-switch">
                 Already have an account? <Link to={"/login"}>Login</Link>
-            </p>
-
-            <p className="auth-terms">
-                By proceeding, you agree to the platform terms and privacy policy.
             </p>
             <ToastContainer />
         </AuthLayout>

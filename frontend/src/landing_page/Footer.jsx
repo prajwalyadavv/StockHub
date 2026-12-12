@@ -8,8 +8,8 @@ function Footer() {
       <div className="container border-top mt-5">
         <div className="row mt-5">
           <div className="col">
-            <img src="media/logo.svg" alt="Logo" style={{ width: "50%" }} />
-            <p>© 2010 - 2026, Zerodha Broking Ltd. All rights reserved.</p>
+            <img src="media/stockhublogo.svg" alt="Logo" style={{ width: "80%" }} />
+            <p>© 2026, StockHub Broking Ltd. All rights reserved.</p>
           </div>
           <div className="col">
             <p>Account</p>
@@ -39,8 +39,8 @@ function Footer() {
             <a href="" className="text-muted">Philosophy</a> <br />
             <a href="" className="text-muted">Press & media</a> <br />
             <a href="" className="text-muted">Careers</a> <br />
-            <a href="" className="text-muted">Zerodha Cares (CSR)</a> <br />
-            <a href="" className="text-muted">Zerodha.tech</a> <br />
+            <a href="" className="text-muted">StockHub Cares (CSR)</a> <br />
+            <a href="" className="text-muted">StockHub.tech</a> <br />
             <a href="" className="text-muted">Open source</a> <br />
             <a href="" className="text-muted">Referral program</a> <br />
           </div>
@@ -58,14 +58,14 @@ function Footer() {
         </div>
         <div className="mt-5 text-muted" style={{ fontSize: "14px" }}>
           <p>
-            Zerodha Broking Limited: Member of NSE, BSE, MCX & MSEI – SEBI
+            StockHub Broking Limited: Member of NSE, BSE, MCX & MSEI – SEBI
             Registration no.: INZ000031633 CDSL/NSDL: Depository services through
-            Zerodha Broking Limited – SEBI Registration no.: IN-DP-431-2019, CIN:
+            StockHub Broking Limited – SEBI Registration no.: IN-DP-431-2019, CIN:
             U65929KA2018PLC116815, Registered Address: #153/154, 4th Cross,
             Dollars Colony, Opp. Clarence Public School, J.P Nagar 4th Phase,
             Bengaluru - 560078, Karnataka, India. For any complaints pertaining to
-            securities broking please write to complaints@zerodha.com, for DP
-            related to dp@zerodha.com. Please ensure you carefully read the Risk
+            securities broking please write to complaints@stockhub.com, for DP
+            related to dp@stockhub.com. Please ensure you carefully read the Risk
             Disclosure Document as prescribed by SEBI | ICF
           </p>
         </div>

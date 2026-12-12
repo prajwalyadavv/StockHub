@@ -14,7 +14,7 @@ function Brokerage() {
             above on both buy and sell sides when trading equity delivery.
             Charged only on selling side when trading intraday or on F&O. <br />
             <br />
-            When trading at Zerodha, STT/CTT can be a lot more than the
+            When trading at StockHub, STT/CTT can be a lot more than the
             brokerage we charge. Important to keep a tab.
           </p>
           <b>
@@ -35,7 +35,7 @@ function Brokerage() {
           </b>
           <p>
             Additional charges of ₹50 per order for orders placed through a
-            dealer at Zerodha including auto square off orders.
+            dealer at StockHub including auto square off orders.
           </p>
           <b>
             <li>Stamp charges</li>
@@ -65,7 +65,7 @@ function Brokerage() {
             <li>DP (Depository participant) charges</li>
           </b>
           <p>
-            ₹15.34 per scrip (₹3.5 CDSL fee + ₹9.5 Zerodha fee + ₹2.34 GST) is
+            ₹15.34 per scrip (₹3.5 CDSL fee + ₹9.5 StockHub fee + ₹2.34 GST) is
             charged on the trading account ledger when stocks are sold,
             irrespective of quantity. <br /> <br />
             Female demat account holders (as first holder) will enjoy a discount

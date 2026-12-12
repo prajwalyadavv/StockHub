@@ -1,45 +1,58 @@
 function Hero() {
   return (
     <div className="container">
-      <div className="row p-5 mt-5 mb-5">
+      <div className="row p-4 p-md-5 mt-4 mb-4">
         <h1 className="fs-2 text-center">
-          We pioneered the discount broking model in India. <br /> Now, we are
-          breaking ground with our technology.
+          StockHub — Full-Stack Stock Trading Platform <br />
+          Built for learning modern web architecture and trading workflows.
         </h1>
       </div>
-      <div className="row p-5 mt-5 border-top  text-muted " style={{lineHeight:"1.8", fontSize: "1.2em"}}>
-        <div className="col-6 p-5">
+      <div
+        className="row p-4 p-md-5 mt-4 border-top text-muted"
+        style={{ lineHeight: "1.8", fontSize: "1.1em" }}
+      >
+        <div className="col-12 col-lg-6 p-3 p-md-5">
           <p>
-            We kick-started operations on the 15th of August, 2010 with the goal
-            of breaking all barriers that traders and investors face in India in
-            terms of cost, support, and technology. We named the company
-            Zerodha, a combination of Zero and "Rodha", the Sanskrit word for
-            barrier.
+            StockHub is a full-stack stock trading platform inspired by the
+            Zerodha ecosystem and built strictly for educational purposes. It
+            demonstrates how a real-world investment platform separates its
+            public landing experience, backend APIs, and interactive trading
+            terminal into a cohesive end-to-end application.
           </p>
           <p>
-            Today, our disruptive pricing models and in-house technology have
-            made us the biggest stock broker in India.
+            The frontend landing site serves as the first point of interaction,
+            allowing visitors to explore platform features, pricing, and support
+            before signing up or logging in. Once authenticated through cookie-based
+            JWT authorization, users are seamlessly redirected into the trading
+            dashboard.
           </p>
           <p>
-            Over 1.8+ crore clients place billions of orders every year through
-            our powerful ecosystem of investment platforms, contributing over
-            15% of all Indian retail trading volumes.
+            The dashboard—inspired by Zerodha Kite—acts as the central workspace
+            for managing simulated trades. Users can browse the watchlist, place
+            Buy and Sell orders with validation, inspect live order history,
+            track aggregated Holdings and Positions, and visualize stock prices
+            using interactive bar and doughnut charts.
           </p>
         </div>
-        <div className="col-6 p-5">
+        <div className="col-12 col-lg-6 p-3 p-md-5">
           <p>
-            In addition, we run a number of popular open online educational and
-            community initiatives to empower retail traders and investors.
+            On the server side, a Node.js and Express.js backend handles REST
+            API endpoints, CORS with credentials, and session verification. User
+            passwords are securely hashed with bcryptjs, and JSON Web Tokens
+            (JWT) stored in browser cookies verify user sessions between the
+            landing app and the trading dashboard.
           </p>
           <p>
-            <a href="" style={{textDecoration: "none"}}>Rainmatter</a>, our fintech fund and incubator, has invested in several
-            fintech startups with the goal of growing the Indian capital
-            markets.
+            MongoDB with Mongoose powers persistent data storage across
+            collections for users, orders, holdings, and positions. Placing a
+            Buy or Sell order dynamically updates holding quantities, weighted
+            average prices, and order logs in the database so every view stays
+            synchronized.
           </p>
           <p>
-            And yet, we are always up to something new every day. Catch up on
-            the latest updates on our blog or see what the media is saying about
-            us or learn more about our business and product philosophies.
+            <strong>Tech Stack:</strong> React (Vite), React Router, Bootstrap 5,
+            Material UI, Chart.js (react-chartjs-2), Axios, React Toastify,
+            Node.js, Express.js, MongoDB, Mongoose, JWT, and bcryptjs.
           </p>
         </div>
       </div>

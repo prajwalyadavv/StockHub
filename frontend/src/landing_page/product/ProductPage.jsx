@@ -18,7 +18,7 @@ function ProductPage() {
       />
       <RightSection
         productName="Console"
-        productDescription="The central dashboard for your Zerodha account. Gain insights into your trades and investments with in-depth reports and visualisations."
+        productDescription="The central dashboard for your StockHub account. Gain insights into your trades and investments with in-depth reports and visualisations."
         learnMore=""
         imageURL="media\console.png"
       />
@@ -47,7 +47,7 @@ function ProductPage() {
         appStore=""
       />
       <p className="text-center m-5">
-        Want to know more about our technology stack? Check out the Zerodha.tech blog.
+        Want to know more about our technology stack? Check out the StockHub.tech blog.
       </p>
 
       <Universe />
