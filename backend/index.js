@@ -1,7 +1,9 @@
 require('dotenv').config();
 
 const dns = require("dns");
-dns.setServers(["1.1.1.1", "8.8.8.8"]);
+if (process.env.NODE_ENV !== "production") {
+    dns.setServers(["1.1.1.1", "8.8.8.8"]);
+}
 
 
 
@@ -22,15 +24,32 @@ const uri = process.env.MONGO_URL;
 
 const app = express();
 
-// Allow cookies and API requests from both frontend (5174) and dashboard (5173)
+// Trust Render's reverse proxy so secure cookies work over HTTPS
+app.set("trust proxy", 1);
+
+const stripTrailingSlash = (url) => url.replace(/\/+$/, "");
+const allowedOrigins = [
+    process.env.FRONTEND_URL,
+    process.env.DASHBOARD_URL,
+    ...(process.env.NODE_ENV !== "production"
+        ? ["http://localhost:5173", "http://localhost:5174"]
+        : []),
+]
+    .filter(Boolean)
+    .map(stripTrailingSlash);
+
+// Allow cookies and API requests from configured frontend and dashboard URLs
 app.use(cors({
-    origin: ["http://localhost:5174", "http://localhost:5173"],
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true,
 }));
 
 app.use(cookieParser());
 app.use(express.json());
+app.get("/health", (req, res) => {
+    res.json({ ok: true });
+});
 app.use("/", authRoute);
 
 

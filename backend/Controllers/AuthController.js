@@ -2,12 +2,21 @@ const User = require("../model/UserModel");
 const { createSecretToken } = require("../util/SecretToken");
 const bcrypt = require("bcryptjs");
 
-// Cookie options shared by Signup and Login (3 days)
-const cookieOptions = {
-    httpOnly: false,
-    sameSite: "lax",
-    maxAge: 3 * 24 * 60 * 60 * 1000,
-};
+// Use cross-site HTTPS cookie settings in production (Vercel <-> Render), lax locally
+function getCookieOptions(includeMaxAge = true) {
+    const isProd = process.env.NODE_ENV === "production";
+    const options = {
+        httpOnly: false,
+        sameSite: isProd ? "none" : "lax",
+        secure: isProd,
+    };
+
+    if (includeMaxAge) {
+        options.maxAge = 3 * 24 * 60 * 60 * 1000;
+    }
+
+    return options;
+}
 
 module.exports.Signup = async (req, res) => {
     try {
@@ -23,7 +32,7 @@ module.exports.Signup = async (req, res) => {
 
         const user = await User.create({ email, password, username });
         const token = createSecretToken(user._id);
-        res.cookie("token", token, cookieOptions);
+        res.cookie("token", token, getCookieOptions(true));
 
         return res.status(201).json({
             message: "User signed up successfully",
@@ -54,7 +63,7 @@ module.exports.Login = async (req, res) => {
         }
 
         const token = createSecretToken(user._id);
-        res.cookie("token", token, cookieOptions);
+        res.cookie("token", token, getCookieOptions(true));
 
         return res.status(200).json({
             message: "User logged in successfully",
@@ -68,9 +77,6 @@ module.exports.Login = async (req, res) => {
 };
 
 module.exports.Logout = (req, res) => {
-    res.clearCookie("token", {
-        httpOnly: false,
-        sameSite: "lax",
-    });
+    res.clearCookie("token", getCookieOptions(false));
     return res.json({ success: true, message: "Logged out successfully" });
 };
