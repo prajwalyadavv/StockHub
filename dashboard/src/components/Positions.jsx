@@ -1,17 +1,41 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 
 import api from "../api";
-
-// import { positions } from "../Data/data";
+import GeneralContext from "./GeneralContext";
+import LoginPrompt from "./LoginPrompt";
 
 function Positions() {
-  let [allPositions, setAllPositions] = useState([])
+  const [allPositions, setAllPositions] = useState([]);
+  const { user, isAuthChecked } = useContext(GeneralContext);
 
   useEffect(() => {
+    if (!isAuthChecked || !user) return;
+
+    let ignore = false;
+
     api.get("/allPositions").then((res) => {
-      setAllPositions(res.data);
-    })
-  }, []);
+      if (!ignore) {
+        setAllPositions(res.data);
+      }
+    });
+
+    return () => {
+      ignore = true;
+    };
+  }, [isAuthChecked, user]);
+
+  if (!isAuthChecked) {
+    return <p>Checking session...</p>;
+  }
+
+  if (!user) {
+    return (
+      <LoginPrompt
+        title="Login to view your Positions"
+        message="Sign in or create an account to view active positions and start trading."
+      />
+    );
+  }
 
 
   return (

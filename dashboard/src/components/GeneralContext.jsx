@@ -3,10 +3,12 @@ import React, { useState, useEffect } from "react";
 import api from "../api";
 import { FRONTEND_URL } from "../config";
 import BuyActionWindow from "./BuyActionWindow";
+import LoginPrompt from "./LoginPrompt";
 
 // Shared context so Menu, Summary, WatchList, BuyActionWindow, Orders, and Holdings stay in sync
 const GeneralContext = React.createContext({
   user: null,
+  isAuthChecked: false,
   logout: () => {},
   openBuyWindow: (_uid, _price) => {},
   openSellWindow: (_uid, _price) => {},
@@ -17,6 +19,8 @@ const GeneralContext = React.createContext({
 
 export function GeneralContextProvider(props) {
   const [user, setUser] = useState(null);
+  const [isAuthChecked, setIsAuthChecked] = useState(false);
+  const [isAuthPromptOpen, setIsAuthPromptOpen] = useState(false);
   const [isBuyWindowOpen, setIsBuyWindowOpen] = useState(false);
   const [selectedStockUID, setSelectedStockUID] = useState("");
   const [orderMode, setOrderMode] = useState("BUY");
@@ -36,6 +40,10 @@ export function GeneralContextProvider(props) {
         }
       } catch {
         // Keep user as null if backend is unreachable or session is absent
+      } finally {
+        if (!ignore) {
+          setIsAuthChecked(true);
+        }
       }
     };
 
@@ -57,6 +65,14 @@ export function GeneralContextProvider(props) {
   };
 
   const openOrderWindow = (uid, mode, price = 0) => {
+    if (!isAuthChecked) return;
+
+    // Require login before opening the Buy/Sell order window
+    if (!user) {
+      setIsAuthPromptOpen(true);
+      return;
+    }
+
     setSelectedStockUID(uid);
     setOrderMode(mode);
     setDefaultPrice(price);
@@ -84,6 +100,7 @@ export function GeneralContextProvider(props) {
     <GeneralContext.Provider
       value={{
         user,
+        isAuthChecked,
         logout: handleLogout,
         openBuyWindow: handleOpenBuyWindow,
         openSellWindow: handleOpenSellWindow,
@@ -100,6 +117,14 @@ export function GeneralContextProvider(props) {
           uid={selectedStockUID}
           mode={orderMode}
           defaultPrice={defaultPrice}
+        />
+      )}
+      {isAuthPromptOpen && (
+        <LoginPrompt
+          isModal
+          title="Login to start trading"
+          message="Please sign in or create an account to place Buy and Sell orders."
+          onClose={() => setIsAuthPromptOpen(false)}
         />
       )}
     </GeneralContext.Provider>

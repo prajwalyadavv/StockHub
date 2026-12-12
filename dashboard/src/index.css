@@ -941,3 +941,74 @@ hr {
 .profile-login-link:hover {
   background: #2f6fd8;
 }
+
+/* Login required prompt for guest visitors */
+.login-prompt-card {
+  max-width: 440px;
+  margin: 48px auto;
+  padding: 28px 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.login-prompt-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #333333;
+}
+
+.login-prompt-card p {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+.login-prompt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn.login-prompt-btn-secondary {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+}
+
+.btn.login-prompt-btn-secondary:hover {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.login-prompt-close-btn {
+  padding: 10px 16px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #6b7280;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.login-prompt-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 16px;
+}
+
+.login-prompt-card.modal-card {
+  margin: 0;
+  width: 100%;
+  max-width: 400px;
+}

@@ -2,14 +2,17 @@ import { useState, useEffect, useContext } from "react";
 
 import api from "../api";
 import GeneralContext from "./GeneralContext";
+import LoginPrompt from "./LoginPrompt";
 import { VerticalGraph } from "./VerticalGraph";
 
 function Holdings() {
   const [allHoldings, setAllHoldings] = useState([]);
-  const { ordersRefreshKey } = useContext(GeneralContext);
+  const { user, isAuthChecked, ordersRefreshKey } = useContext(GeneralContext);
 
-  // Re-fetch holdings whenever a BUY/SELL order completes
+  // Re-fetch holdings for authenticated users whenever a BUY/SELL order completes
   useEffect(() => {
+    if (!isAuthChecked || !user) return;
+
     let ignore = false;
 
     api.get("/allHoldings").then((res) => {
@@ -21,7 +24,7 @@ function Holdings() {
     return () => {
       ignore = true;
     };
-  }, [ordersRefreshKey]);
+  }, [isAuthChecked, user, ordersRefreshKey]);
 
   // Calculate portfolio summary totals dynamically from fetched holdings
   const totalInvestment = allHoldings.reduce(
@@ -34,6 +37,19 @@ function Holdings() {
   );
   const totalPnL = currentValue - totalInvestment;
   const pnlPercent = totalInvestment > 0 ? (totalPnL / totalInvestment) * 100 : 0;
+
+  if (!isAuthChecked) {
+    return <p>Checking session...</p>;
+  }
+
+  if (!user) {
+    return (
+      <LoginPrompt
+        title="Login to view your Holdings"
+        message="Sign in or create an account to view your portfolio holdings and start trading."
+      />
+    );
+  }
 
 
 

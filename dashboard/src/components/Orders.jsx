@@ -3,15 +3,18 @@ import { Link } from "react-router-dom";
 
 import api from "../api";
 import GeneralContext from "./GeneralContext";
+import LoginPrompt from "./LoginPrompt";
 
 function Orders() {
   const [allOrders, setAllOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const { ordersRefreshKey } = useContext(GeneralContext);
+  const { user, isAuthChecked, ordersRefreshKey } = useContext(GeneralContext);
 
   useEffect(() => {
+    if (!isAuthChecked || !user) return;
+
     let ignore = false;
 
     const fetchOrders = async () => {
@@ -37,7 +40,26 @@ function Orders() {
     return () => {
       ignore = true;
     };
-  }, [ordersRefreshKey]);
+  }, [isAuthChecked, user, ordersRefreshKey]);
+
+  if (!isAuthChecked) {
+    return (
+      <div className="orders">
+        <p>Checking session...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="orders">
+        <LoginPrompt
+          title="Login to view your Orders"
+          message="Sign in or create an account to view your orders and start trading."
+        />
+      </div>
+    );
+  }
 
   if (isLoading && allOrders.length === 0) {
     return (
