@@ -1,6 +1,7 @@
 import { useState, useContext, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
+import { FRONTEND_URL } from "../config";
 import GeneralContext from "./GeneralContext";
 
 function Menu() {
@@ -141,7 +142,7 @@ function Menu() {
                     </p>
                   </div>
                   <a
-                    href="http://localhost:5173/login"
+                    href={`${FRONTEND_URL}/login`}
                     className="profile-login-link"
                   >
                     Login

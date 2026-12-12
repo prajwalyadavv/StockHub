@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+
+import api from "../api";
 
 // import { positions } from "../Data/data";
 
@@ -7,7 +8,7 @@ function Positions() {
   let [allPositions, setAllPositions] = useState([])
 
   useEffect(() => {
-    axios.get("http://localhost:3002/allPositions").then((res) => {
+    api.get("/allPositions").then((res) => {
       setAllPositions(res.data);
     })
   }, []);

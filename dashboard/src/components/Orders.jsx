@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
 
+import api from "../api";
 import GeneralContext from "./GeneralContext";
 
 function Orders() {
@@ -17,7 +17,7 @@ function Orders() {
     const fetchOrders = async () => {
       try {
         setError("");
-        const res = await axios.get("http://localhost:3002/allOrders");
+        const res = await api.get("/allOrders");
         if (!ignore) {
           setAllOrders(res.data);
         }

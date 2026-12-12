@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from "react";
-import axios from "axios";
 
+import api from "../api";
 import GeneralContext from "./GeneralContext";
 import { VerticalGraph } from "./VerticalGraph";
 
@@ -12,7 +12,7 @@ function Holdings() {
   useEffect(() => {
     let ignore = false;
 
-    axios.get("http://localhost:3002/allHoldings").then((res) => {
+    api.get("/allHoldings").then((res) => {
       if (!ignore) {
         setAllHoldings(res.data);
       }

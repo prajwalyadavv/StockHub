@@ -1,8 +1,7 @@
 import React, { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 
-import axios from "axios";
-
+import api from "../api";
 import GeneralContext from "./GeneralContext";
 
 import "./BuyActionWindow.css";
@@ -32,7 +31,7 @@ function BuyActionWindow({ uid, mode = "BUY", defaultPrice = 0 }) {
     try {
       setError("");
       setIsSubmitting(true);
-      await axios.post("http://localhost:3002/newOrder", {
+      await api.post("/newOrder", {
         name: uid,
         qty,
         price,

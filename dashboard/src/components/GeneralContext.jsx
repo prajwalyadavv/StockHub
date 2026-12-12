@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 
+import api from "../api";
+import { FRONTEND_URL } from "../config";
 import BuyActionWindow from "./BuyActionWindow";
 
 // Shared context so Menu, Summary, WatchList, BuyActionWindow, Orders, and Holdings stay in sync
@@ -29,11 +30,7 @@ export function GeneralContextProvider(props) {
 
     const checkSession = async () => {
       try {
-        const { data } = await axios.post(
-          "http://localhost:3002/",
-          {},
-          { withCredentials: true }
-        );
+        const { data } = await api.post("/");
         if (!ignore && data.status && data.user) {
           setUser(data.user);
         }
@@ -52,14 +49,10 @@ export function GeneralContextProvider(props) {
   // Clear the auth cookie on the backend and redirect to the frontend home page
   const handleLogout = async () => {
     try {
-      await axios.post(
-        "http://localhost:3002/logout",
-        {},
-        { withCredentials: true }
-      );
+      await api.post("/logout");
     } finally {
       setUser(null);
-      window.location.href = "http://localhost:5173/";
+      window.location.href = `${FRONTEND_URL}/`;
     }
   };
 
