@@ -12,13 +12,13 @@ function Team() {
       >
         <div className="col-12 col-lg-6 p-4 p-md-5 text-center">
           <img
-            src="\media\prajwal.jpeg"
+            src="\media\Prajwalimg.jpeg"
             alt="Prajwal Yadav"
             className="img-fluid"
             style={{ borderRadius: "100%", width: "55%", maxWidth: "280px" }}
           />
           <h4 className="mt-4">Prajwal Yadav</h4>
-          <h6>Full-Stack MERN Developer</h6>
+          <h6>Full-Stack Developer</h6>
         </div>
         <div className="col-12 col-lg-6 p-4 p-md-5">
           <p>
