@@ -13,6 +13,7 @@ const cors = require("cors");
 
 const cookieParser = require("cookie-parser");
 const authRoute = require("./Routes/AuthRoute");
+const { requireAuth } = require("./Middlewares/AuthMiddleware");
 
 
 const { HoldingsModel } = require("./model/HoldingsModel")
@@ -228,19 +229,19 @@ app.use("/", authRoute);
 // })
 
 
-app.get("/allHoldings", async (req, res) => {
+app.get("/allHoldings", requireAuth, async (req, res) => {
     let allHoldings = await HoldingsModel.find({})
     res.json(allHoldings)
 })
 
 
-app.get("/allPositions", async (req, res) => {
+app.get("/allPositions", requireAuth, async (req, res) => {
     let allPositions = await PositionsModel.find({})
     res.json(allPositions)
 })
 
 // Fetch all saved orders, sorted newest-first using MongoDB's _id timestamp
-app.get("/allOrders", async (req, res) => {
+app.get("/allOrders", requireAuth, async (req, res) => {
     try {
         let allOrders = await OrdersModel.find({}).sort({ _id: -1 });
         res.json(allOrders);
@@ -250,7 +251,7 @@ app.get("/allOrders", async (req, res) => {
 })
 
 // Place a BUY or SELL order and keep Holdings synced in MongoDB
-app.post("/newOrder", async (req, res) => {
+app.post("/newOrder", requireAuth, async (req, res) => {
     try {
         const { name, qty, price, mode } = req.body;
         const orderMode = (mode || "BUY").toUpperCase();
